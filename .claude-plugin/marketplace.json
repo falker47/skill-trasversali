@@ -8,7 +8,8 @@
     {
       "name": "skill-trasversali",
       "source": "./plugins/skill-trasversali",
-      "description": "Le skill trasversali: build."
+      "description": "Le skill trasversali: build, ricerca-amazon, web-design-originale.",
+      "version": "1.1.0"
     }
   ]
 }
