@@ -1,0 +1,9 @@
+{
+  "name": "skill-trasversali",
+  "displayName": "Skill trasversali",
+  "version": "1.0.0",
+  "description": "Skill utili in contesti diversi: /build (costruire un'app o un sito con un agente, una fetta alla volta).",
+  "author": {
+    "name": "falker47"
+  }
+}

@@ -1,0 +1,20 @@
+# Skill trasversali
+
+Skill per Claude che servono in contesti diversi: al lavoro, nell'uso personale e a chiunque voglia riusarle. Non contengono dati personali, di colleghi o di aziende.
+
+| Comando | Cosa fa |
+| --- | --- |
+| [/build](plugins/skill-trasversali/skills/build/SKILL.md) | Costruire un'app o un sito con un agente: idea, domande, spec, fette verticali come GitHub Issues, una fetta per sessione con test e passaggio di consegne. |
+
+## Come si installa
+
+- **Claude Code**: `/plugin marketplace add falker47/skill-trasversali`, poi `/plugin install skill-trasversali@skill-trasversali`.
+- **claude.ai**: aggiungi il marketplace da questo repository, oppure crea una skill personale e incolla il testo del file `SKILL.md`.
+
+Ogni skill ha in testa la riga **Fonte** con la versione: una copia con versione più bassa è superata.
+
+## Cosa entra qui
+
+Una skill entra se è utile anche fuori dal contesto in cui è nata e se il testo non contiene nomi, indirizzi, numeri o informazioni riservate. Le skill pensate per i colleghi di un'azienda, o che contengono dati di qualcuno, restano nei repository privati.
+
+Licenza [MIT](LICENSE).

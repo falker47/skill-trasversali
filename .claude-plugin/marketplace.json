@@ -1,0 +1,14 @@
+{
+  "name": "skill-trasversali",
+  "description": "Skill per Claude utili in contesti diversi (lavoro, uso personale, altre persone), senza dati personali o aziendali.",
+  "owner": {
+    "name": "falker47"
+  },
+  "plugins": [
+    {
+      "name": "skill-trasversali",
+      "source": "./plugins/skill-trasversali",
+      "description": "Le skill trasversali: build."
+    }
+  ]
+}
