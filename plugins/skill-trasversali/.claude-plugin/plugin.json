@@ -1,7 +1,7 @@
 {
   "name": "skill-trasversali",
   "displayName": "Skill trasversali",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Skill utili in contesti diversi: /build (costruire un'app o un sito con un agente, una fetta alla volta), /ricerca-amazon (confrontare prodotti e verificare il prezzo reale sullo storico) e /web-design-originale (progettare e rifinire la grafica di siti e app partendo da riferimenti reali).",
   "author": {
     "name": "falker47"

@@ -1,11 +1,11 @@
 ---
 name: web-design-originale
-description: Usa per progettare, ridisegnare o rifinire la presentazione di siti, web app e app mobile della persona, anche via GitHub o handoff a un altro agente. Non per backend, dati o logica senza effetti visivi.
+description: Usa per progettare, costruire, ridisegnare o rifinire la presentazione di siti, web app e app mobile della persona, anche quando nasce un'app nuova, via GitHub o handoff a un altro agente. Non per backend, dati o logica senza effetti visivi.
 ---
 
 # Web design originale
 
-**Fonte:** `plugins/skill-trasversali/skills/web-design-originale/SKILL.md` nel repository pubblico https://github.com/falker47/skill-trasversali · **Versione 1** (03/12/2026). Se la usi come skill personale copiata da questo file e la copia diverge dalla fonte, segnalalo alla persona invece di scegliere.
+**Fonte:** `plugins/skill-trasversali/skills/web-design-originale/SKILL.md` nel repository pubblico https://github.com/falker47/skill-trasversali · **Versione 2** (08/12/2026). Se la usi come skill personale copiata da questo file e la copia diverge dalla fonte, segnalalo alla persona invece di scegliere.
 
 **Controllo versione (una volta per chat, al primo uso).** Se la sessione può leggere https://raw.githubusercontent.com/falker47/skill-trasversali/main/plugins/skill-trasversali/skills/web-design-originale/SKILL.md, leggi la riga «Versione». Se è più alta di quella qui sopra, per il compito in corso segui il testo della fonte e, a lavoro finito, proponi alla persona di sostituire la sua copia con quel testo. Se la fonte non è raggiungibile, usa questa copia senza dirlo.
 
@@ -20,7 +20,7 @@ Interfacce armoniose, proporzionate, curate graficamente e con poco testo superf
 - Dare spazio ai contenuti e alle azioni utili fin dalla prima schermata; dimensionare titoli e sezioni rispetto alla funzione della pagina.
 - Tenere brevi introduzioni, descrizioni e microcopy, eliminando ripetizioni e riempitivi.
 - Usare composizione, immagini pertinenti, allineamenti e gerarchie per comunicare, con uno stile coerente con il progetto.
-- Ridurre lo scroll prodotto dall'ingombro dell'interfaccia; lo scroll necessario a contenuti estesi resta legittimo.
+- **Niente scroll verticale non necessario.** Ogni schermata sta nella prima vista: intestazione, contenuto principale, azioni e piè di pagina visibili senza scorrere a 390×664 (telefono, sotto le barre del browser), 768×1024, 1280×720 e 1440×900. Dover scorrere per raggiungere un bottone o un pezzo di interfaccia è un difetto da correggere. Se lo spazio non basta si compatta (titoli, margini, immagini e testi più piccoli o più brevi; sezioni secondarie richiudibili, schede, caroselli) invece di allungare la pagina. Lo scroll resta legittimo solo per contenuti lunghi per natura (elenchi, risultati, articoli, cataloghi), e anche lì le azioni principali restano visibili senza scorrere.
 
 ## Applicazione operativa
 
@@ -56,6 +56,6 @@ Il suo output è una proposta o un prototipo, non la prova che il prodotto sia s
 
 ## Verifica
 
-Per un redesign, prima di rifinire grafica o animazioni, esplicitare per chi è la pagina, cosa deve capire o fare per primo e quale contenuto reale rende il progetto riconoscibile. Confrontare a dimensione d'uso la prima schermata del prototipo con i riferimenti scelti. Osservare cosa domina per dimensione, posizione e contrasto, cosa resta in secondo piano e quanto occorre scorrere per arrivare all'azione. Se la gerarchia visibile contraddice le priorità, cambiare la composizione prima di perfezionare il singolo elemento. Dopo un rifiuto estetico, confrontare anche una composizione sostanzialmente diversa.
+Per un redesign, prima di rifinire grafica o animazioni, esplicitare per chi è la pagina, cosa deve capire o fare per primo e quale contenuto reale rende il progetto riconoscibile. Confrontare a dimensione d'uso la prima schermata del prototipo con i riferimenti scelti. Osservare cosa domina per dimensione, posizione e contrasto, cosa resta in secondo piano e se occorre scorrere per arrivare all'azione (non deve). Se la gerarchia visibile contraddice le priorità, cambiare la composizione prima di perfezionare il singolo elemento. Dopo un rifiuto estetico, confrontare anche una composizione sostanzialmente diversa.
 
-Verificare la revisione da consegnare sui breakpoint supportati e negli stati interattivi pertinenti. Distinguere ispezione visiva, test funzionali e riscontro di persone reali. Per micro-fix circoscrivere la verifica all'area interessata e alle regressioni plausibili.
+Verificare la revisione da consegnare sui breakpoint supportati e negli stati interattivi pertinenti. Distinguere ispezione visiva, test funzionali e riscontro di persone reali. Per ogni schermata e stato misurare ai quattro formati della regola sullo scroll, con le sezioni secondarie chiuse, che la pagina non scorra (`document.documentElement.scrollHeight <= innerHeight`) e che nessun controllo interattivo resti sotto il bordo dello schermo. Se il progetto ha test di layout automatici, aggiungervi questo controllo, così la regola regge anche nelle modifiche successive. Per micro-fix circoscrivere la verifica all'area interessata e alle regressioni plausibili.

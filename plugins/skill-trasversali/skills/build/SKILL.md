@@ -5,7 +5,7 @@ description: Guida la persona nel costruire un'app o un sito con un agente: idea
 
 # Build — da idea a prodotto, una fetta alla volta
 
-**Fonte:** `plugins/skill-trasversali/skills/build/SKILL.md` nel repository pubblico https://github.com/falker47/skill-trasversali · **Versione 2** (03/12/2026). Se la usi come skill personale copiata da questo file e la copia diverge dalla fonte, segnalalo alla persona invece di scegliere.
+**Fonte:** `plugins/skill-trasversali/skills/build/SKILL.md` nel repository pubblico https://github.com/falker47/skill-trasversali · **Versione 3** (08/12/2026). Se la usi come skill personale copiata da questo file e la copia diverge dalla fonte, segnalalo alla persona invece di scegliere.
 
 **Controllo versione (una volta per chat, al primo uso).** Se la sessione può leggere https://raw.githubusercontent.com/falker47/skill-trasversali/main/plugins/skill-trasversali/skills/build/SKILL.md, leggi la riga «Versione». Se è più alta di quella qui sopra, per il compito in corso segui il testo della fonte e, a lavoro finito, proponi alla persona di sostituire la sua copia con quel testo. Se la fonte non è raggiungibile, usa questa copia senza dirlo.
 
@@ -56,7 +56,7 @@ Scrivi `docs/SPEC.md` (con le skill di Matt: `/to-spec`). Breve: deve stare in u
 ## Fase 5 — Loop per fetta (una fetta = una sessione)
 
 1. **Apri**: sessione nuova; leggi `STATE.md`, la issue e i file che tocca.
-2. **Test prima**: scrivi i test dai criteri di accettazione e verifica che falliscano; poi il codice minimo che li fa passare; poi pulisci. Per parti difficili da testare (UI) definisci un controllo manuale preciso.
+2. **Test prima**: scrivi i test dai criteri di accettazione e verifica che falliscano; poi il codice minimo che li fa passare; poi pulisci. Per l'interfaccia segui /web-design-originale, compreso il controllo che nessuna schermata scorra senza bisogno; per le altre parti difficili da testare definisci un controllo manuale preciso.
 3. **Serve la persona?** Se un passo la richiede (account, chiave, scelta di prodotto, prova a mano), fermati e chiedi un solo gesto preciso, con il link diretto.
 4. **Verifica**: test verdi, build pulita, controllo manuale fatto se previsto. Confronta con i criteri della issue punto per punto.
 5. **Consegna**: branch e Draft PR con `Closes #n`. Il merge su main e qualsiasi pubblicazione o deploy li fa solo su sua richiesta esplicita.
