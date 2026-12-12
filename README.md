@@ -5,6 +5,7 @@ Skill per Claude che servono in contesti diversi: al lavoro, nell'uso personale 
 | Comando | Cosa fa |
 | --- | --- |
 | [/build](plugins/skill-trasversali/skills/build/SKILL.md) | Costruire un'app o un sito con un agente: idea, domande, spec, fette verticali come GitHub Issues, una fetta per sessione con test e passaggio di consegne. |
+| [/guida-passo-passo](plugins/skill-trasversali/skills/guida-passo-passo/SKILL.md) | Troubleshooting e procedure al computer guidati un passo alla volta: per ogni passo uno screenshot (reale, dalla guida ufficiale o schema) con il punto da cliccare evidenziato, e un controllo dell'esito prima di andare avanti. |
 | [/ricerca-amazon](plugins/skill-trasversali/skills/ricerca-amazon/SKILL.md) | Cercare e confrontare prodotti su Amazon.it: prezzo reale sullo storico (Keepa, CamelCamelCamel) invece dello sconto dichiarato, confronto con altri negozi, affidabilità di recensioni e venditore, raccomandazione finale. |
 | [/web-design-originale](plugins/skill-trasversali/skills/web-design-originale/SKILL.md) | Progettare, ridisegnare o rifinire la grafica di siti e app: poco testo, nessuno scroll superfluo, riferimenti visivi reali rielaborati in una direzione originale, verifica ai breakpoint. |
 
