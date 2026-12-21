@@ -9,7 +9,7 @@
       "name": "skill-trasversali",
       "source": "./plugins/skill-trasversali",
       "description": "Le skill trasversali: build, guida-passo-passo, ricerca-amazon, web-design-originale.",
-      "version": "1.3.0"
+      "version": "1.4.0"
     }
   ]
 }
