@@ -5,9 +5,9 @@ description: Usa per progettare, costruire, ridisegnare o rifinire la presentazi
 
 # Web design originale
 
-**Fonte:** `plugins/skill-trasversali/skills/web-design-originale/SKILL.md` nel repository pubblico https://github.com/falker47/skill-trasversali · **Versione 2** (08/12/2026). Se la usi come skill personale copiata da questo file e la copia diverge dalla fonte, segnalalo alla persona invece di scegliere.
+**Fonte:** `plugins/skill-trasversali/skills/web-design-originale/SKILL.md` nel repository pubblico https://github.com/falker47/skill-trasversali · **Versione 3** (26/12/2026). Se la usi come skill personale copiata da questo file e la copia diverge dalla fonte, segnalalo alla persona invece di scegliere.
 
-**Controllo versione (una volta per chat, al primo uso).** Se la sessione può leggere https://raw.githubusercontent.com/falker47/skill-trasversali/main/plugins/skill-trasversali/skills/web-design-originale/SKILL.md, leggi la riga «Versione». Se è più alta di quella qui sopra, per il compito in corso segui il testo della fonte e, a lavoro finito, proponi alla persona di sostituire la sua copia con quel testo. Se la fonte non è raggiungibile, usa questa copia senza dirlo.
+**Controllo versione (solo per le copie incollate a mano).** Se la skill arriva dal plugin, salta questo punto: si aggiorna dal marketplace. Altrimenti, una volta per chat e al primo uso, se la sessione può leggere https://raw.githubusercontent.com/falker47/skill-trasversali/main/plugins/skill-trasversali/skills/web-design-originale/SKILL.md, leggi la riga «Versione». Se è più alta di quella qui sopra, fai il lavoro con questa copia e alla fine proponi alla persona di sostituirla con il testo della fonte. Se la fonte non è raggiungibile, usa questa copia senza dirlo.
 
 ## Quando applicarla
 
@@ -24,7 +24,7 @@ Interfacce armoniose, proporzionate, curate graficamente e con poco testo superf
 
 ## Applicazione operativa
 
-Preservare design system, asset, gerarchia e scelte già approvate del progetto; evitare nuove librerie o effetti decorativi gratuiti. Ridurre prima duplicazioni, dimensioni e scroll superflui, senza compromettere contenuti, accessibilità o interazioni. Evitare estetica AI generica (glow, gradienti, card/pill ridondanti) se non pertinente al progetto; mantenere accessibili i dettagli secondari su richiesta. Le metodologie generiche sono coperte dalle skill UI pertinenti (su Claude: `frontend-design`); in caso di conflitto prevale questa skill.
+Preservare design system, asset, gerarchia e scelte già approvate del progetto; evitare nuove librerie o effetti decorativi gratuiti. Ridurre prima duplicazioni, dimensioni e scroll superflui, senza compromettere contenuti, accessibilità o interazioni. Evitare estetica AI generica (glow, gradienti, card/pill ridondanti) se non pertinente al progetto; mantenere accessibili i dettagli secondari su richiesta. Le metodologie generiche sono coperte dalle skill UI pertinenti (su Claude: `frontend-design`, se è installata); in caso di conflitto prevale questa skill.
 
 ## Ricerca visiva e direzione grafica basata su riferimenti reali
 

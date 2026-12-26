@@ -1,13 +1,13 @@
 ---
 name: ricerca-amazon
-description: Ricerca e confronto di prodotti su Amazon.it fatti navigando davvero con Chrome. Verifica il prezzo reale sullo storico (Keepa, CamelCamelCamel) invece di fidarsi di prezzi barrati e percentuali di sconto, confronta con i negozi fuori da Amazon, valuta quanto sono affidabili recensioni e venditore (Trustpilot, test indipendenti, forum) e chiude con una raccomandazione (cosa comprare, dove, a quanto, ora o aspettando). Usala ogni volta che la persona scrive /amazon, incolla un link Amazon o un ASIN, chiede "conviene?", "è un vero sconto?", "vale la pena?", "quale compro?", "trovami il miglior X sotto Y euro", "confronta questi prodotti", oppure parla di offerte Black Friday, Prime Day o offerte lampo, anche se non nomina Amazon ma sta scegliendo un prodotto da comprare online.
+description: "Usala quando la persona scrive /amazon, incolla un link Amazon o un ASIN, o sta scegliendo un prodotto da comprare online, anche senza nominare Amazon («conviene?», «è un vero sconto?», «quale compro?», «il miglior X sotto Y euro», offerte Black Friday o Prime Day). Cerca e confronta prodotti in vendita su Amazon.it: i candidati con la ricerca web, i dati della scheda da screenshot o testo mandati dalla persona, perché Claude non può aprire Amazon. Verifica il prezzo reale sullo storico (Keepa, CamelCamelCamel) invece di fidarsi dello sconto dichiarato, confronta con gli altri negozi, valuta recensioni e venditore e chiude con una raccomandazione: cosa comprare, dove, a quanto, ora o aspettando."
 ---
 
 # Ricerca Amazon
 
-**Fonte:** `plugins/skill-trasversali/skills/ricerca-amazon/SKILL.md` nel repository pubblico https://github.com/falker47/skill-trasversali · **Versione 1** (03/12/2026). Se la usi come skill personale copiata da questo file e la copia diverge dalla fonte, segnalalo alla persona invece di scegliere.
+**Fonte:** `plugins/skill-trasversali/skills/ricerca-amazon/SKILL.md` nel repository pubblico https://github.com/falker47/skill-trasversali · **Versione 3** (26/12/2026). Se la usi come skill personale copiata da questo file e la copia diverge dalla fonte, segnalalo alla persona invece di scegliere.
 
-**Controllo versione (una volta per chat, al primo uso).** Se la sessione può leggere https://raw.githubusercontent.com/falker47/skill-trasversali/main/plugins/skill-trasversali/skills/ricerca-amazon/SKILL.md, leggi la riga «Versione». Se è più alta di quella qui sopra, per il compito in corso segui il testo della fonte e, a lavoro finito, proponi alla persona di sostituire la sua copia con quel testo. Se la fonte non è raggiungibile, usa questa copia senza dirlo.
+**Controllo versione (solo per le copie incollate a mano).** Se la skill arriva dal plugin, salta questo punto: si aggiorna dal marketplace. Altrimenti, una volta per chat e al primo uso, se la sessione può leggere https://raw.githubusercontent.com/falker47/skill-trasversali/main/plugins/skill-trasversali/skills/ricerca-amazon/SKILL.md, leggi la riga «Versione». Se è più alta di quella qui sopra, fai il lavoro con questa copia e alla fine proponi alla persona di sostituirla con il testo della fonte. Se la fonte non è raggiungibile, usa questa copia senza dirlo.
 
 Lo scopo è evitare tre fregature: lo sconto calcolato su un prezzo che nessuno ha mai pagato, le recensioni gonfiate, il venditore inaffidabile. Per questo ogni conclusione poggia su un dato letto da una fonte, e quello che non si è potuto verificare viene detto.
 
@@ -20,20 +20,26 @@ Lo scopo è evitare tre fregature: lo sconto calcolato su un prezzo che nessuno 
 
 ## Strumenti
 
-Naviga con Claude in Chrome (se è elencata la skill `chrome-browser`, caricala prima). Lavora in una scheda nuova, non toccare quelle già aperte, chiudi le tue a fine lavoro. Amazon e i siti di storico prezzi spesso non si leggono con il recupero pagine semplice: per questo serve il browser.
+**Amazon è chiuso a Claude.** Dal 5 dicembre 2026 Claude non apre pagine Amazon con nessun browser: Amazon esclude gli agenti di Claude e Anthropic rispetta il divieto. Non tentare amazon.it con Claude in Chrome, il browser integrato o quello cloud, e non aggirare il blocco con script, copie in cache o mirror. Se un tentativo risponde «Claude cannot access this site», fermati e non riprovare.
 
-Se Chrome non è disponibile, prosegui con ricerca web e recupero pagine e dichiara in testa alla risposta che i prezzi non sono stati letti dal vivo.
+Da dove arrivano i dati:
+
+- **Ricerca web** per i candidati: titolo, ASIN, misure e a volte prezzo delle schede Amazon indicizzate, più test e negozi fuori da Amazon. Sono dati del motore di ricerca, non la scheda aggiornata.
+- **La persona** per la scheda: chiedile una volta sola screenshot della variante esatta, o il testo copiato, dicendo cosa inquadrare (prezzo con l'etichetta del barrato, «Venduto da» e «Spedito da», stelle e distribuzione, recensioni da 1 a 3 stelle).
+- **Claude in Chrome** per gli altri siti (Keepa, CamelCamelCamel, idealo, trovaprezzi, produttori, Trustpilot). Se è elencata la skill `chrome-browser`, caricala prima. Lavora in una scheda nuova, non toccare quelle già aperte, chiudi le tue a fine lavoro. CamelCamelCamel non si legge con il recupero pagine semplice.
+
+In testa alla risposta dichiara quali dati vengono dalla persona, quali dai risultati di ricerca e quali mancano.
 
 ## Quanto lavoro fare
 
-- **Un link e la domanda "conviene / è un vero sconto?"**: passi 2, 3 e 4, più una lettura veloce delle recensioni negative. Risposta breve.
+- **Un link e la domanda "conviene / è un vero sconto?"**: ricava l'ASIN dal link, poi passi 2, 3 e 4, più una lettura veloce delle recensioni negative. Risposta breve.
 - **Un bisogno ("cuffie per correre sotto 80 €") o più prodotti da confrontare**: tutti i passi, su 3-5 candidati. Oltre cinque il confronto si diluisce e i tempi esplodono.
 
 Se manca un dato che cambia la scelta (budget, uso principale, un vincolo tecnico), fai una sola domanda, a pulsanti se possibile. Altrimenti procedi con un'assunzione dichiarata.
 
 ## Passo 1 · Candidati
 
-Cerca su Amazon.it, ma non lasciare che sia il suo ordinamento a scegliere per te:
+Cerca con la ricerca web, anche limitata al dominio amazon.it; se la persona sta già guardando una pagina di risultati, fattela mandare. Non lasciare che sia l'ordinamento di Amazon a scegliere per te:
 
 - ignora la posizione dei risultati "Sponsorizzato": è pubblicità;
 - "Scelta Amazon" e "Più venduto" dicono che il prodotto vende, non che è buono;
@@ -44,7 +50,7 @@ Per ogni candidato annota l'ASIN (i dieci caratteri dopo `/dp/` nell'indirizzo).
 
 ## Passo 2 · Scheda prodotto
 
-Leggi dalla pagina, sulla variante esatta (colore, taglia e capacità cambiano il prezzo):
+Leggi dagli screenshot o dal testo della persona, sulla variante esatta (colore, taglia e capacità cambiano il prezzo); quello che manca segnalalo come non verificato:
 
 - prezzo attuale, eventuale coupon, spedizione, se il prezzo vale solo per Prime;
 - "Venduto da" e "Spedito da";
@@ -61,7 +67,7 @@ Fonti, in ordine:
 
 1. Keepa: `https://keepa.com/#!product/8-<ASIN>` (8 è Amazon.it).
 2. CamelCamelCamel: `https://it.camelcamelcamel.com/product/<ASIN>`.
-3. Lo "Storico prezzi" che Amazon mostra in alcune schede, se presente.
+3. Lo "Storico prezzi" che Amazon mostra in alcune schede, se compare negli screenshot della persona.
 
 Se un indirizzo non risponde, cerca l'ASIN dalla casella di ricerca del sito. I grafici sono immagini: leggi la tabella delle statistiche (minimo, massimo, media) e, se serve, guarda il grafico con uno screenshot. Tieni distinto il prezzo di Amazon da quello dei venditori terzi.
 
@@ -91,7 +97,7 @@ Cerca lo stesso codice modello su idealo.it e trovaprezzi.it, sul sito del produ
 
 Non esiste più un controllo automatico affidabile (Fakespot ha chiuso nel 2025, ReviewMeta è offline dal 2026): la valutazione si fa leggendo.
 
-Su Amazon leggi le recensioni più recenti e quelle da 1 a 3 stelle. Segnali di recensioni gonfiate:
+Le recensioni Amazon le leggi dagli screenshot della persona: le più recenti e quelle da 1 a 3 stelle. Segnali di recensioni gonfiate:
 
 - recensioni che parlano di un prodotto diverso (scheda riciclata o varianti accorpate);
 - molte 5 stelle concentrate in pochi giorni, testi generici e intercambiabili;
@@ -108,7 +114,7 @@ Chiudi con un giudizio sull'affidabilità delle recensioni: alta, media, bassa, 
 
 ## Passo 6 · Venditore e marca
 
-Se non vende Amazon, apri la pagina del venditore: percentuale di valutazioni positive negli ultimi 12 mesi, quante sono, paese e dati dell'impresa, se spedisce Amazon (cambia resi e assistenza). Per le marche mai sentite controlla che esistano fuori da Amazon: sito, assistenza, garanzia.
+Se non vende Amazon, chiedi alla persona lo screenshot della pagina del venditore: percentuale di valutazioni positive negli ultimi 12 mesi, quante sono, paese e dati dell'impresa, se spedisce Amazon (cambia resi e assistenza). Per le marche mai sentite controlla che esistano fuori da Amazon: sito, assistenza, garanzia.
 
 ## Risposta
 

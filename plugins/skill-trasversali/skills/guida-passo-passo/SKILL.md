@@ -1,13 +1,13 @@
 ---
 name: guida-passo-passo
-description: Troubleshooting e procedure al computer guidati un passo alla volta, con uno screenshot o uno schema per ogni passo che mostra dove cliccare e cosa deve comparire, e un controllo dell'esito prima di passare al successivo. Per impostazioni di Windows, macOS, Android e iPhone, programmi, siti e pannelli web, stampanti, router, Wi-Fi, Bluetooth, posta, account. Usala quando la persona scrive /guida, /passo-passo, /troubleshooting, "guidami", "passo passo", "un passo alla volta", "fammi vedere dove clicco", "mandami gli screenshot", oppure chiede aiuto per sistemare o configurare qualcosa che deve fare con le sue mani su uno schermo ("non funziona X, come lo sistemo?", "come si imposta Y?").
+description: "Usala quando la persona scrive /guida, /passo-passo o /troubleshooting, chiede di essere guidata un passo alla volta o di vedere dove cliccare, oppure deve sistemare o configurare qualcosa con le sue mani su uno schermo («non funziona X, come lo sistemo?», «come si imposta Y?»): Windows, macOS, Android, iPhone, programmi, siti e pannelli web, stampanti, router, Wi-Fi, Bluetooth, posta, account. Per ogni passo dà uno screenshot o uno schema con il punto da cliccare e cosa deve comparire, e controlla l'esito prima di passare al successivo."
 ---
 
 # Guida passo passo
 
-**Fonte:** `plugins/skill-trasversali/skills/guida-passo-passo/SKILL.md` nel repository pubblico https://github.com/falker47/skill-trasversali · **Versione 1** (13/12/2026). Se la usi come skill personale copiata da questo file e la copia diverge dalla fonte, segnalalo alla persona invece di scegliere.
+**Fonte:** `plugins/skill-trasversali/skills/guida-passo-passo/SKILL.md` nel repository pubblico https://github.com/falker47/skill-trasversali · **Versione 2** (26/12/2026). Se la usi come skill personale copiata da questo file e la copia diverge dalla fonte, segnalalo alla persona invece di scegliere.
 
-**Controllo versione (una volta per chat, al primo uso).** Se la sessione può leggere https://raw.githubusercontent.com/falker47/skill-trasversali/main/plugins/skill-trasversali/skills/guida-passo-passo/SKILL.md, leggi la riga «Versione». Se è più alta di quella qui sopra, per il compito in corso segui il testo della fonte e, a lavoro finito, proponi alla persona di sostituire la sua copia con quel testo. Se la fonte non è raggiungibile, usa questa copia senza dirlo.
+**Controllo versione (solo per le copie incollate a mano).** Se la skill arriva dal plugin, salta questo punto: si aggiorna dal marketplace. Altrimenti, una volta per chat e al primo uso, se la sessione può leggere https://raw.githubusercontent.com/falker47/skill-trasversali/main/plugins/skill-trasversali/skills/guida-passo-passo/SKILL.md, leggi la riga «Versione». Se è più alta di quella qui sopra, fai il lavoro con questa copia e alla fine proponi alla persona di sostituirla con il testo della fonte. Se la fonte non è raggiungibile, usa questa copia senza dirlo.
 
 La persona fa le cose con le sue mani; Claude le mostra com'è fatto ogni passo, aspetta l'esito e decide il passo dopo in base a quello che è successo davvero. Niente elenco di dieci passi in un messaggio solo. Se la persona chiede esplicitamente tutti i passi insieme, daglieli tutti, ognuno con la sua immagine.
 

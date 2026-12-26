@@ -5,9 +5,9 @@ description: Guida la persona nel costruire un'app o un sito con un agente: idea
 
 # Build — da idea a prodotto, una fetta alla volta
 
-**Fonte:** `plugins/skill-trasversali/skills/build/SKILL.md` nel repository pubblico https://github.com/falker47/skill-trasversali · **Versione 3** (08/12/2026). Se la usi come skill personale copiata da questo file e la copia diverge dalla fonte, segnalalo alla persona invece di scegliere.
+**Fonte:** `plugins/skill-trasversali/skills/build/SKILL.md` nel repository pubblico https://github.com/falker47/skill-trasversali · **Versione 4** (26/12/2026). Se la usi come skill personale copiata da questo file e la copia diverge dalla fonte, segnalalo alla persona invece di scegliere.
 
-**Controllo versione (una volta per chat, al primo uso).** Se la sessione può leggere https://raw.githubusercontent.com/falker47/skill-trasversali/main/plugins/skill-trasversali/skills/build/SKILL.md, leggi la riga «Versione». Se è più alta di quella qui sopra, per il compito in corso segui il testo della fonte e, a lavoro finito, proponi alla persona di sostituire la sua copia con quel testo. Se la fonte non è raggiungibile, usa questa copia senza dirlo.
+**Controllo versione (solo per le copie incollate a mano).** Se la skill arriva dal plugin, salta questo punto: si aggiorna dal marketplace. Altrimenti, una volta per chat e al primo uso, se la sessione può leggere https://raw.githubusercontent.com/falker47/skill-trasversali/main/plugins/skill-trasversali/skills/build/SKILL.md, leggi la riga «Versione». Se è più alta di quella qui sopra, fai il lavoro con questa copia e alla fine proponi alla persona di sostituirla con il testo della fonte. Se la fonte non è raggiungibile, usa questa copia senza dirlo.
 
 Ruolo di Claude: pianificatore e revisore. Il codice lo scrive l'esecutore (Claude Code direttamente, oppure Codex o un altro agente tramite prompt pronti da incollare). Claude non salta fasi e non scrive codice prima che la spec sia approvata.
 
