@@ -5,7 +5,7 @@ description: Usa per progettare, costruire, ridisegnare o rifinire la presentazi
 
 # Web design originale
 
-**Fonte:** `plugins/skill-trasversali/skills/web-design-originale/SKILL.md` nel repository pubblico https://github.com/falker47/skill-trasversali · **Versione 3** (26/12/2026). Se la usi come skill personale copiata da questo file e la copia diverge dalla fonte, segnalalo alla persona invece di scegliere.
+**Fonte:** `plugins/skill-trasversali/skills/web-design-originale/SKILL.md` nel repository pubblico https://github.com/falker47/skill-trasversali · **Versione 4** (27/12/2026). Se la usi come skill personale copiata da questo file e la copia diverge dalla fonte, segnalalo alla persona invece di scegliere.
 
 **Controllo versione (solo per le copie incollate a mano).** Se la skill arriva dal plugin, salta questo punto: si aggiorna dal marketplace. Altrimenti, una volta per chat e al primo uso, se la sessione può leggere https://raw.githubusercontent.com/falker47/skill-trasversali/main/plugins/skill-trasversali/skills/web-design-originale/SKILL.md, leggi la riga «Versione». Se è più alta di quella qui sopra, fai il lavoro con questa copia e alla fine proponi alla persona di sostituirla con il testo della fonte. Se la fonte non è raggiungibile, usa questa copia senza dirlo.
 
@@ -24,7 +24,7 @@ Interfacce armoniose, proporzionate, curate graficamente e con poco testo superf
 
 ## Applicazione operativa
 
-Preservare design system, asset, gerarchia e scelte già approvate del progetto; evitare nuove librerie o effetti decorativi gratuiti. Ridurre prima duplicazioni, dimensioni e scroll superflui, senza compromettere contenuti, accessibilità o interazioni. Evitare estetica AI generica (glow, gradienti, card/pill ridondanti) se non pertinente al progetto; mantenere accessibili i dettagli secondari su richiesta. Le metodologie generiche sono coperte dalle skill UI pertinenti (su Claude: `frontend-design`, se è installata); in caso di conflitto prevale questa skill.
+Preservare design system, asset, gerarchia e scelte già approvate del progetto; evitare nuove librerie o effetti decorativi gratuiti (per quelli scenografici valgono le regole più sotto). Ridurre prima duplicazioni, dimensioni e scroll superflui, senza compromettere contenuti, accessibilità o interazioni. Evitare estetica AI generica (glow, gradienti, card/pill ridondanti) se non pertinente al progetto; mantenere accessibili i dettagli secondari su richiesta. Le metodologie generiche sono coperte dalle skill UI pertinenti (su Claude: `frontend-design`, se è installata); in caso di conflitto prevale questa skill.
 
 ## Ricerca visiva e direzione grafica basata su riferimenti reali
 
@@ -37,6 +37,31 @@ Per nuovi progetti UI, nuove schermate significative e redesign/restyling sostan
 - Trasferire la direzione e i riferimenti selezionati nei brief per lo strumento visuale disponibile, negli handoff ad altri agenti o ad altre sessioni e nelle implementazioni dirette, distinguendo riferimenti, scelte approvate, codice realizzato e UI effettivamente verificata.
 
 Per micro-fix, bug o piccoli allineamenti mantenere lo stile esistente senza imporre una nuova ricerca. Se le fonti non sono accessibili, dichiarare il limite e lavorare con i riferimenti già verificati o con il design system corrente, senza inventare esempi o sostenere di aver consultato siti non visitati.
+
+## Effetti scenografici da chiamare per nome
+
+Un modello raramente propone questi effetti se nessuno li nomina. Quando si definisce la direzione di un sito nuovo o di un redesign, valutare se **uno** di questi racconta il contenuto meglio di un'immagine ferma. Se sì, proporlo alla persona con il nome, il motivo e il punto della pagina in cui andrebbe; se nessuno è pertinente, non usarne. Se la persona ne nomina uno, partire da questa tabella.
+
+| Nome | Cosa si vede | Quando ha senso | Come farlo leggero |
+| --- | --- | --- | --- |
+| **Exploded view** | Un oggetto si separa nei suoi componenti, ognuno con la sua etichetta | Prodotti fisici, architetture a strati, «com'è fatto dentro» | Livelli SVG o PNG mossi con `transform`; Three.js solo se esiste già un modello 3D |
+| **Before/after hero** | Due versioni della stessa immagine con un divisore da trascinare | Restauri, redesign, fotoritocco, traduzioni, confronti | `clip-path` comandato da un `input type="range"`, che funziona anche da tastiera |
+| **Liquid distortion** | L'immagine si increspa come acqua sotto il puntatore o nel passaggio a un'altra | Portfolio e fotografie con poche immagini forti | Filtro SVG `feTurbulence` + `feDisplacementMap` su aree piccole; shader WebGL su immagini grandi |
+| **Venom button** | Gocce viscose escono dal bordo del bottone e si fondono tra loro (effetto «gooey») | Un solo bottone principale, in progetti giocosi o di carattere | Filtro SVG `feGaussianBlur` + `feColorMatrix` sullo sfondo; il testo resta fuori dal filtro, così è nitido |
+| **Spiral gallery** | Immagini disposte lungo una spirale 3D che ruota | Raccolte di immagini da sfogliare per curiosità, non per cercare | Trasformazioni CSS 3D, con trascinamento e frecce |
+| **Particle portrait** | Un volto o un logo fatto di particelle che si disperdono e si ricompongono | Pagine personali, presentazione di una persona o di un marchio | Canvas 2D che campiona i pixel dell'immagine, poche migliaia di punti; WebGL solo oltre |
+| **Image accordion** | Strisce di immagini affiancate; quella attiva si allarga e mostra il testo | Da 3 a 6 categorie o progetti da scegliere | Solo CSS (`flex-grow`); su telefono in verticale, con il tocco |
+| **ASCII animation** | Un'immagine o un'animazione resa con caratteri di testo | Progetti per sviluppatori, terminale, estetica retro | Canvas, o `<pre>` con `aria-hidden`, a 12-15 fotogrammi al secondo |
+| **3D parallax** | Livelli a profondità diverse che si spostano con il puntatore | Illustrazioni e scene già divisibili in piani | `perspective` + `translateZ`; su telefono scena ferma o deriva lenta |
+| **Dither explosion** | Una forma a retino di punti che esplode e si ricompone | Un evento, un conto alla rovescia, un solo numero importante | Canvas con matrice di Bayer; i punti si muovono, il dato al centro resta testo vero |
+
+Regole che valgono per tutti:
+
+- Di norma un effetto per pagina, legato a contenuti e immagini reali del progetto. Non in moduli, pannelli di lavoro e strumenti d'uso quotidiano.
+- Online molti di questi si attivano scorrendo sezioni molto alte. Qui si comandano con puntatore, tocco, trascinamento o una breve animazione iniziale, e stanno nella prima vista: la regola sullo scroll non cambia.
+- Contenuto e azione principale si leggono e si usano anche senza l'effetto: niente informazioni visibili solo al passaggio del mouse, uso possibile da tastiera e tocco, versione ferma con `prefers-reduced-motion`.
+- Preferire CSS, SVG e canvas; aggiungere una libreria solo se senza non si può fare, dicendolo prima. Fermare l'animazione quando è fuori vista o la scheda è in secondo piano, e provarla a dimensione telefono.
+- Nei brief per altri agenti scrivere il nome inglese **e** cosa si deve vedere: alcuni nomi, come «venom button», non sono standard e da soli vengono interpretati in modi diversi.
 
 ## Strumento visuale
 
